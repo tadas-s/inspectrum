@@ -22,6 +22,7 @@
 #include <QIntValidator>
 #include <QFileDialog>
 #include <QSettings>
+#include <QShortcut>
 #include <QLabel>
 #include <cmath>
 #include "util.h"
@@ -111,6 +112,9 @@ SpectrogramControls::SpectrogramControls(const QString & title, QWidget * parent
     connect(cursorsCheckBox, &QCheckBox::stateChanged, this, &SpectrogramControls::cursorsStateChanged);
     connect(powerMinSlider, &QSlider::valueChanged, this, &SpectrogramControls::powerMinChanged);
     connect(powerMaxSlider, &QSlider::valueChanged, this, &SpectrogramControls::powerMaxChanged);
+
+    connect(new QShortcut(QKeySequence::Open, this), &QShortcut::activated, this,
+            &SpectrogramControls::fileOpenButtonClicked);
 }
 
 void SpectrogramControls::clearCursorLabels()
